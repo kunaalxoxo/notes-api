@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Personal Notes</h1>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <button onclick="showCreateModal()" class="create-btn">+ New Note</button>
+
+                <div class="search-section">
+                    <input type="text" id="searchInput" placeholder="Search notes..." onkeyup="searchNotes()">
+                </div>
+
+                <div class="categories-section">
+                    <h3>Categories</h3>
+                    <div id="categoriesList">
+                        <button onclick="filterByCategory(null)" class="category-btn active">All Notes</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="notes-area">
+                <div id="notesList"></div>
+                <div id="emptyState" class="empty-state">
+                    <p>No notes yet. Create your first note!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for Create/Edit -->
+    <div id="noteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Create Note</h2>
+            <form id="noteForm" onsubmit="saveNote(event)">
+                <input type="hidden" id="noteId">
+
+                <label for="noteTitle">Title</label>
+                <input type="text" id="noteTitle" required>
+
+                <label for="noteCategory">Category</label>
+                <input type="text" id="noteCategory" placeholder="e.g., Work, Personal, Ideas">
+
+                <label for="noteTags">Tags (comma separated)</label>
+                <input type="text" id="noteTags" placeholder="e.g., important, todo">
+
+                <label for="noteContent">Content</label>
+                <textarea id="noteContent" rows="10" required></textarea>
+
+                <div class="modal-actions">
+                    <button type="submit" class="save-btn">Save</button>
+                    <button type="button" onclick="closeModal()" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
