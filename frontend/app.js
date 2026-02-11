@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:8000/api';
+const API_URL = 'https://notes-api-2x8u.onrender.com/api/notes';
 let currentCategory = null;
 
 async function loadNotes() {
